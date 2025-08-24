@@ -61,7 +61,7 @@ export default function AuthScreen() {
           label="Email"
           autoCapitalize="none"
           keyboardType="email-address"
-          placeholder="exemplo@gmail.com"
+          placeholder="exemplo@mail.com"
           mode="outlined"
           style={styles.input}
           onChangeText={setEmail}
@@ -95,7 +95,6 @@ export default function AuthScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#f5f5f5",
   },
   content: {
     flex: 1,
@@ -105,12 +104,16 @@ const styles = StyleSheet.create({
   title: {
     textAlign: "center",
     marginBottom: 24,
+    color: "#6200ee",
   },
   input: {
     marginBottom: 16,
+    backgroundColor: "#ffffff",
+    color: "#6200ee",
   },
   button: {
     marginTop: 8,
+    backgroundColor: "#6200ee",
   },
   switchModeButton: {
     marginTop: 16,
