@@ -23,46 +23,49 @@ export default function Index() {
   const swipeableRefs = useRef<{ [key: string]: Swipeable | null }>({});
 
   useEffect(() => {
-    const habitsChannel = `databases.${DATABASE_ID}.collections.${HABITS_COLLECTION_ID}.documents`;
-    const habitSubscription = client.subscribe(
-      habitsChannel,
-      (response: RealTimeResponse) => {
-        if (
-          response.events.includes(
-            "databases.*.collections.*.documents.*.create"
-          ) ||
-          response.events.includes(
-            "databases.*.collections.*.documents.*.delete"
-          ) ||
-          response.events.includes(
-            "databases.*.collections.*.documents.*.update"
-          )
-        ) {
-          fetchHabits();
+    if (user) {
+      const habitsChannel = `databases.${DATABASE_ID}.collections.${HABITS_COLLECTION_ID}.documents`;
+      const habitSubscription = client.subscribe(
+        habitsChannel,
+        (response: RealTimeResponse) => {
+          if (
+            response.events.includes(
+              "databases.*.collections.*.documents.*.create"
+            ) ||
+            response.events.includes(
+              "databases.*.collections.*.documents.*.delete"
+            ) ||
+            response.events.includes(
+              "databases.*.collections.*.documents.*.update"
+            )
+          ) {
+            fetchHabits();
+          }
         }
-      }
-    );
+      );
 
-    const completionsChannel = `databases.${DATABASE_ID}.collections.${COMPLETIONS_COLLECTION_ID}.documents`;
-    const completionsSubscription = client.subscribe(
-      completionsChannel,
-      (response: RealTimeResponse) => {
-        if (
-          response.events.includes(
-            "databases.*.collections.*.documents.*.create"
-          )
-        ) {
-          fetchTodayCompletions();
+      const completionsChannel = `databases.${DATABASE_ID}.collections.${COMPLETIONS_COLLECTION_ID}.documents`;
+      const completionsSubscription = client.subscribe(
+        completionsChannel,
+        (response: RealTimeResponse) => {
+          if (
+            response.events.includes(
+              "databases.*.collections.*.documents.*.create"
+            )
+          ) {
+            fetchTodayCompletions();
+          }
         }
-      }
-    );
-    fetchHabits();
-    fetchTodayCompletions();
+      );
 
-    return () => {
-      habitSubscription();
-      completionsSubscription();
-    };
+      fetchHabits();
+      fetchTodayCompletions();
+
+      return () => {
+        habitSubscription();
+        completionsSubscription();
+      };
+    }
   }, [user]);
 
   const fetchHabits = async () => {
